@@ -5,7 +5,10 @@ Temperature 0 so that the evaluation is reproducible (Session 4.2).
 """
 from __future__ import annotations
 
+import logging
 import time
+
+log = logging.getLogger(__name__)
 
 
 class GroqLLM:
@@ -22,6 +25,11 @@ class GroqLLM:
     def generate(self, system: str, user: str, max_tokens: int = 500) -> str:
         import groq
 
+        extra = {}
+        if "gpt-oss" in self.model:  # reasoning model: its thinking tokens count in max_tokens
+            extra["extra_body"] = {"reasoning_effort": "low"}  # extra_body also works on older SDKs
+            max_tokens = max(max_tokens, 1024)
+
         for attempt in range(self.max_retries):
             try:
                 r = self.client.chat.completions.create(
@@ -29,8 +37,15 @@ class GroqLLM:
                     messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                     temperature=self.temperature,
                     max_tokens=max_tokens,
+                    **extra,
                 )
-                return (r.choices[0].message.content or "").strip()
+                choice = r.choices[0]
+                text = (choice.message.content or "").strip()
+                if choice.finish_reason == "length":
+                    if not text:
+                        raise RuntimeError(f"{self.name}: empty answer, hit max_tokens={max_tokens}")
+                    log.warning("%s: answer cut off at %d tokens", self.name, max_tokens)
+                return text
             except groq.RateLimitError:  # free tier: a few requests per minute, wait and retry
                 time.sleep(min(60, 5 * 2 ** attempt))
         raise RuntimeError("Groq rate limit: too many retries")
