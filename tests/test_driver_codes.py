@@ -13,3 +13,16 @@ def test_reserve_driver_named_only_in_the_text():
     text = "The driver of Car 36 (Arvid Lindblad) impeded the driver of Car 89 (Patricio O’Ward). OWA was fast."
     out, _ = a.anonymise({"text": text}, "36")
     assert "Ward" not in out["text"] and "OWA" not in out["text"]
+
+
+def test_reserve_driver_written_without_driver_of():
+    a = Anonymiser(roster={"Arvid Lindblad": "36"})
+    text = "Car 89 (Patricio O’Ward) was on a fast lap. OWA had to lift."
+    out, _ = a.anonymise({"text": text}, "36")
+    assert "Ward" not in out["text"] and "OWA" not in out["text"]
+
+
+def test_team_in_brackets_is_not_taken_for_a_driver():
+    a = Anonymiser(roster={"Arvid Lindblad": "36"})
+    out, _ = a.anonymise({"text": "Car 14 (Aston Martin) was released."}, "14")
+    assert out["text"] == "Driver A ([team]) was released."

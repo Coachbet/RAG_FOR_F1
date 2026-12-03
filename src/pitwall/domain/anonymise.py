@@ -41,8 +41,8 @@ def driver_code(full: str) -> str:
     return parts[-1][:3].upper() if len(parts) >= 2 and len(parts[-1]) >= 3 else ""
 
 
-# A driver missing from the roster (reserve in practice), named in the text: "driver of Car 89 (Patricio O'Ward)".
-_NAMED = re.compile(r"\bdriver\s+of\s+Car\s*(\d{1,2})\s*\(([A-Z][\w'\u2019-]+(?:\s+[A-Z][\w'\u2019-]+)+)\)")
+# A driver missing from the roster (reserve in practice), named in the text: "Car 89 (Patricio O'Ward)".
+_NAMED = re.compile(r"\bCar\s*(\d{1,2})\s*\(([A-Z][\w'\u2019-]+(?:\s+[A-Z][\w'\u2019-]+)+)\)")
 
 
 @dataclass
@@ -93,7 +93,8 @@ class Anonymiser:
                 for n in _NUM.findall(m.group(0)):
                     letter(n)
 
-        named = {" ".join(m.group(2).split()): m.group(1) for t in texts.values() for m in _NAMED.finditer(t or "")}
+        named = {" ".join(m.group(2).split()): m.group(1) for t in texts.values() for m in _NAMED.finditer(t or "")
+                 if not any(team in m.group(2) for team in [*self.teams, *TEAM_NAMES] if team)}
         names = Anonymiser({**named, **self.roster})._name_patterns()
         teams = sorted(set(self.teams) | set(TEAM_NAMES), key=len, reverse=True)
         steward_pats = self._steward_patterns()
