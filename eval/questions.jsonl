@@ -3,7 +3,7 @@
 // "dev" questions are only used to calibrate MIN_SCORE (`make sweep`); final numbers come from "test".
 // Fields: id, question, answerable, expected_answer, expected_doc_ids, split, kind, source_ref (ignored by the code,
 // where to check the answer in the PDF).
-// Written by Amine: 20 TEST (15 answerable + 5 unanswerable) + 8 DEV (5 + 3). Answers taken from the 2026 Driving
+// Written by Amine: 20 TEST (15 answerable + 5 unanswerable) + 14 DEV (6 + 8, mostly near-misses for `make sweep`). Answers taken from the 2026 Driving
 // Standards Guidelines (v01, 26 Feb 2026), the 2026 Penalty Guidelines (v01) and the 2026 Sporting Regulations
 // (Issue 09). STATUS: every answer checked against the exact PDF text (3 Dec 2026); keywords of every
 // unanswerable question searched in the 3 PDFs (absent). Still to do: run `make ask` on the unanswerable ones.
@@ -35,3 +35,9 @@
 {"id": "d-u1", "question": "What is the minimum age to obtain an FIA Super Licence?", "answerable": false, "split": "dev", "kind": "near-miss: not in the docs; trap: SR B1.6 mentions age 16 for the Pit Lane, not the Super Licence"}
 {"id": "d-u2", "question": "How many wind tunnel hours does the last-placed team get?", "answerable": false, "split": "dev", "kind": "near-miss: aerodynamic testing restrictions not indexed"}
 {"id": "d-u3", "question": "What is the penalty in Formula 2 for causing a collision?", "answerable": false, "split": "dev", "kind": "near-miss: only F1 documents indexed"}
+{"id": "d-a6", "question": "How many days of testing of previous cars (TPC) may a team run per year?", "answerable": true, "expected_answer": "A maximum of twenty days of TPC in each calendar year (and at most 1000 km with drivers entered in the Championship, over at most four of those days).", "expected_doc_ids": ["sporting-regulations-2026"], "split": "dev", "kind": "rule", "source_ref": "SR Articles B11.3.6 and B11.3.7"}
+{"id": "d-u4", "question": "How many championship points does the winner of a Grand Prix score?", "answerable": false, "split": "dev", "kind": "near-miss: points table not in the indexed docs; trap: SR B1.7.1 and B10.2.4 mention scoring points but give no figures"}
+{"id": "d-u5", "question": "What is the minimum tyre pressure teams must run in the race?", "answerable": false, "split": "dev", "kind": "near-miss: SR B6 only refers to the Tyre Supplier's prescriptions, no figure"}
+{"id": "d-u6", "question": "What is the minimum time a pit stop must last?", "answerable": false, "split": "dev", "kind": "near-miss: no minimum pit stop time in the docs; trap: 5 s / 10 s penalties served at a pit stop (SR B1.9.6)"}
+{"id": "d-u7", "question": "What is the maximum speed of the Safety Car?", "answerable": false, "split": "dev", "kind": "near-miss: SC procedure in SR B5.13 gives no speed; trap: 80 km/h is the pit lane limit"}
+{"id": "d-u8", "question": "What is the maximum power of the MGU-K in 2026?", "answerable": false, "split": "dev", "kind": "near-miss: Technical Regs not indexed; trap: SR mentions a 150 kW power reduction setting (C5.12.4), not the MGU-K maximum"}
