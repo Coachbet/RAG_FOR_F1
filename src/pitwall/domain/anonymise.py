@@ -35,6 +35,16 @@ def parse_driver_field(value: str) -> tuple[str, str]:
     return (m.group(1), " ".join(m.group(2).split())) if m else ("", " ".join((value or "").split()))
 
 
+def driver_code(full: str) -> str:
+    """Three-letter timing code: "Lewis Hamilton" -> "HAM" (first letters of the surname)."""
+    parts = [p for p in re.sub("['\u2019]", "", fold(full)).split() if p.rstrip(".").lower() not in {"jr", "junior"}]
+    return parts[-1][:3].upper() if len(parts) >= 2 and len(parts[-1]) >= 3 else ""
+
+
+# A driver missing from the roster (reserve in practice), named in the text: "Car 89 (Patricio O'Ward)".
+_NAMED = re.compile(r"\bCar\s*(\d{1,2})\s*\(([A-Z][\w'\u2019-]+(?:\s+[A-Z][\w'\u2019-]+)+)\)")
+
+
 @dataclass
 class Anonymiser:
     roster: dict[str, str] = field(default_factory=dict)   # driver full name -> car number
@@ -61,6 +71,8 @@ class Anonymiser:
                 for v in {parts[0], fold(parts[0])}:
                     if len(v) > 2:
                         variants.setdefault(v, car)
+            if driver_code(full):
+                variants.setdefault(driver_code(full), car)
         ordered = sorted(variants.items(), key=lambda kv: -len(kv[0]))
         return [(re.compile(rf"(?<![\w-]){re.escape(n)}(?![\w-])"), car) for n, car in ordered]
 
@@ -81,7 +93,9 @@ class Anonymiser:
                 for n in _NUM.findall(m.group(0)):
                     letter(n)
 
-        names = self._name_patterns()
+        named = {" ".join(m.group(2).split()): m.group(1) for t in texts.values() for m in _NAMED.finditer(t or "")
+                 if not any(team in m.group(2) for team in [*self.teams, *TEAM_NAMES] if team)}
+        names = Anonymiser({**named, **self.roster})._name_patterns()
         teams = sorted(set(self.teams) | set(TEAM_NAMES), key=len, reverse=True)
         steward_pats = self._steward_patterns()
         out = {}
@@ -111,7 +125,7 @@ class Anonymiser:
         """Driver names (full, surname) or steward names still present: always empty after anonymise()."""
         found = [p.pattern for p in self._steward_patterns() if p.search(text)]
         for full in self.roster:
-            for v in {full, full.split()[-1], fold(full), fold(full.split()[-1])}:
+            for v in {full, full.split()[-1], fold(full), fold(full.split()[-1]), driver_code(full)}:
                 if len(v) > 2 and re.search(rf"(?<![\w-]){re.escape(v)}(?![\w-])", text):
                     found.append(v)
         return sorted(set(found))
