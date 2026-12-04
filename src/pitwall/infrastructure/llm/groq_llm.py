@@ -12,7 +12,7 @@ log = logging.getLogger(__name__)
 
 
 class GroqLLM:
-    def __init__(self, model: str = "llama-3.3-70b-versatile", api_key: str | None = None,
+    def __init__(self, model: str = "openai/gpt-oss-120b", api_key: str | None = None,
                  temperature: float = 0.0, max_retries: int = 5):
         from groq import Groq
 

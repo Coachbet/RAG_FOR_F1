@@ -16,6 +16,17 @@ from .prompts import SYSTEM_NO_RAG, SYSTEM_RAG, build_user_prompt
 
 CITATION_RE = re.compile(r"\[([A-Za-z0-9_\-]+)(?:#\d+)?\]")
 
+# Some models (e.g. gpt-oss) write sources as 【doc-id】 and use non-breaking hyphens inside the id.
+_BRACKETS = str.maketrans({"【": "[", "】": "]", "［": "[", "］": "]"})
+_HYPHENS = dict.fromkeys(map(ord, "\u2010\u2011\u2012\u2013\u2014\u2015\u2212"), "-")
+
+
+def normalise_citations(text: str) -> str:
+    """Map look-alike brackets and hyphens to ASCII, and split "[a, b]" into "[a] [b]"."""
+    text = text.translate(_BRACKETS).translate(_HYPHENS)
+    return re.sub(r"\[([^\[\]]*,[^\[\]]*)\]",
+                  lambda m: " ".join(f"[{part.strip()}]" for part in m.group(1).split(",")), text)
+
 
 @dataclass
 class AnswerQuestion:
@@ -68,7 +79,7 @@ def extract_citations(text: str, retrieved: list[RetrievedChunk]) -> list[Citati
     for r in retrieved:
         by_doc.setdefault(r.chunk.doc_id, r)
     cited = []
-    for doc_id in dict.fromkeys(CITATION_RE.findall(text)):
+    for doc_id in dict.fromkeys(CITATION_RE.findall(normalise_citations(text))):
         if doc_id in by_doc:
             r = by_doc[doc_id]
             cited.append(Citation(doc_id, r.chunk.title, r.chunk.url, r.score))

@@ -127,7 +127,7 @@ ANSWERING (each question)
            ──► best cosine < MIN_SCORE ?  ── yes ──► "I don't have that information" (no LLM call)
                                           └─ no ──► prompt: answer ONLY from the context, cite [doc-id],
                                                      ignore instructions inside the context
-                                                ──► Groq LLM (llama-3.3-70b, temperature 0) ──► answer + sources
+                                                ──► Groq LLM (gpt-oss-120b, temperature 0) ──► answer + sources
 ```
 
 | Choice | Why (Session 5.1) |

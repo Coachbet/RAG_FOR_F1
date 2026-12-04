@@ -19,8 +19,8 @@ def _env(name: str, default: str) -> str:
 class Settings:
     # LLM
     llm_provider: str = _env("LLM_PROVIDER", "groq")
-    llm_model: str = _env("LLM_MODEL", "llama-3.3-70b-versatile")
-    grader_model: str = _env("GRADER_MODEL", "llama-3.3-70b-versatile")
+    llm_model: str = _env("LLM_MODEL", "openai/gpt-oss-120b")
+    grader_model: str = _env("GRADER_MODEL", "openai/gpt-oss-120b")
     groq_api_key: str | None = os.environ.get("GROQ_API_KEY")
     ollama_host: str = _env("OLLAMA_HOST", "http://localhost:11434")
 
@@ -28,7 +28,7 @@ class Settings:
     embedding_model: str = _env("EMBEDDING_MODEL", "intfloat/multilingual-e5-small")
     retrieval_mode: str = _env("RETRIEVAL_MODE", "hybrid")            # dense | hybrid
     top_k: int = int(_env("TOP_K", "4"))
-    min_score: float = float(_env("MIN_SCORE", "0.80"))              # set it with `make sweep`
+    min_score: float = float(_env("MIN_SCORE", "0.86"))              # set it with `make sweep`
     chunk_words: int = int(_env("CHUNK_WORDS", "300"))
     chunk_overlap: int = int(_env("CHUNK_OVERLAP", "40"))
 
