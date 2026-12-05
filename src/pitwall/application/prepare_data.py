@@ -52,6 +52,23 @@ def build_rosters(decisions: list[StewardDecision]) -> dict[int, dict[str, str]]
     return dict(rosters)
 
 
+def merge_identical_texts(rows: list[dict]) -> None:
+    """Give one common group to groups sharing an identical input text, so no text is in both train and test."""
+    parent: dict[str, str] = {}
+
+    def find(g: str) -> str:
+        while parent.setdefault(g, g) != g:
+            g = parent[g]
+        return g
+
+    first: dict[str, str] = {}
+    for r in rows:
+        key = " ".join(r["text"].lower().split())
+        parent[find(r["group"])] = find(first.setdefault(key, r["group"]))
+    for r in rows:
+        r["group"] = find(r["group"])
+
+
 def grouped_stratified_split(rows: list[dict], seed: int = 42,
                              ratios: tuple[float, float, float] = (0.70, 0.15, 0.15)) -> None:
     """Set row["split"] in place. Groups (row["group"]) are never cut; label proportions follow `ratios`."""
@@ -122,6 +139,7 @@ def prepare(decisions: list[StewardDecision], overrides: dict[str, str] | None =
         })
         kept_decisions.append((d, fields, label))
 
+    merge_identical_texts(rows)
     grouped_stratified_split(rows, seed=seed)
     split_of = {r["id"]: r["split"] for r in rows}
 

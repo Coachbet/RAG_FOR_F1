@@ -1,6 +1,7 @@
 from collections import Counter
 
-from pitwall.application.prepare_data import build_rosters, grouped_stratified_split, prepare, with_subject
+from pitwall.application.prepare_data import (build_rosters, grouped_stratified_split,
+                                             merge_identical_texts, prepare, with_subject)
 from pitwall.domain.models import StewardDecision
 
 NAMES = {"10": "Alex Martin", "27": "Sam Rivera", "5": "Kim Lee", "8": "Jo Park"}
@@ -19,8 +20,8 @@ def _decisions(n_events: int = 10) -> list[StewardDecision]:
                 title=f"Offence - Car {car} - causing a collision", kind="offence", date="2025-07-06",
                 car=car, driver=f"{car} - {NAMES[car]}", competitor="Example Racing F1 Team",
                 session="Race", time=f"15:{j:02d}",
-                fact=(f"Causing a collision with Car {other} at Turn {j + 1}." if j % 2 else
-                      f"Car {car} allegedly causing a collision with Car {other} at Turn {j + 1}."),
+                fact=(f"Causing a collision with Car {other} at Turn {j + 1} on lap {e}." if j % 2 else
+                      f"Car {car} allegedly causing a collision with Car {other} at Turn {j + 1} on lap {e}."),
                 infringement="Breach of Appendix L Chapter IV Article 2 d)", decision=decision,
                 reason=f"{NAMES[car]} moved left into Car {other} on the approach to Turn {j + 1}. "
                        f"The Stewards determined that Car {car} was predominantly to blame. Seen by Marco Referee.",
@@ -70,3 +71,11 @@ def test_split_never_cuts_a_group_and_is_stratified():
     counts = Counter(r["split"] for r in rows)
     assert 125 <= counts["train"] <= 155 and 20 <= counts["test"] <= 40
     assert {r["split"] for r in rows if r["label"] == "b"} == {"train", "val", "test"}
+
+
+def test_identical_texts_share_a_group():
+    rows = [{"text": "Driver A crossed the line.", "group": "g1"}, {"text": "Other.", "group": "g1"},
+            {"text": "Driver A  crossed the line.", "group": "g2"}, {"text": "Other.", "group": "g3"},
+            {"text": "Alone.", "group": "g4"}]
+    merge_identical_texts(rows)
+    assert len({r["group"] for r in rows[:4]}) == 1 and rows[4]["group"] != rows[0]["group"]
