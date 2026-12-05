@@ -78,10 +78,12 @@ make fetch    data/sources/rulebooks.csv ──► 3 rulebook PDFs
 make prepare  PDF ──► text (pypdf) ──► fields: No / Driver, Session, Fact, Infringement, Decision, Reason
                   ──► keep on-track driving incidents only (no technical, pit-lane speeding or team offences)
                   ──► anonymise: the driver concerned = Driver A, the others Driver B, C... (names, car
-                      numbers and team names replaced; a check counts any name left: must be 0)
+                      numbers, team names and stewards replaced; a check counts any driver, steward
+                      or team name left: must be 0)
                   ──► label from the Decision field, most severe sanction wins, + human overrides
-                  ──► classifier input = Fact + descriptive sentences of the Reason, verdict removed
-                  ──► split 70/15/15, stratified by label, grouped by incident, seed 42
+                  ──► classifier input = Fact (or the title subject when there is no Fact field)
+                      + descriptive sentences of the Reason, verdict removed
+                  ──► split 70/15/15, stratified by label, grouped by incident AND by identical text, seed 42
                   ──► RAG documents = rulebooks + anonymised decisions EXCEPT the classifier test split
 ```
 

@@ -126,6 +126,9 @@ def main() -> None:
           f"{r.get('dropped_unmapped_outcome', 0)}, too short {r.get('dropped_too_short', 0)}, leakage "
           f"{r.get('dropped_leakage', 0)}, override {r.get('dropped_by_override', 0)}")
     print(f"Classifier examples: {r['examples']}  labels {r['labels']}")
+    print(f"Fact taken from the title (no Fact field): {r.get('fact_taken_from_title', 0)}; identical texts: "
+          f"{r.get('duplicate_texts', 0)} ({r.get('examples_with_a_duplicate_text', 0)} examples, kept in one split), "
+          f"{r.get('duplicate_texts_with_different_labels', 0)} of them with different labels")
     for s in SPLITS:
         print(f"  {s:<5} {r['splits'].get(s, {})}")
     print(f"RAG documents: {len(docs)} ({len(rulebooks)} rulebooks + {len(data.documents)} decisions; "
