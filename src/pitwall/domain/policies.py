@@ -16,7 +16,7 @@ REFUSAL_MESSAGE = "I don't have that information in the FIA documents."
 
 @dataclass(frozen=True)
 class RefusalPolicy:
-    min_score: float = 0.80          # calibrate on the DEV questions with `make sweep`, never guess
+    min_score: float = 0.86          # calibrated on the DEV questions with `make sweep` (2026 index), never guess
 
     def should_refuse(self, retrieved: list[RetrievedChunk]) -> bool:
         return not retrieved or best_score(retrieved) < self.min_score

@@ -77,3 +77,11 @@ def test_store_save_load_and_model_check(indexed, tmp_path):
     assert loaded.search(q, 1)[0].chunk.doc_id == store.search(q, 1)[0].chunk.doc_id
     with pytest.raises(ValueError):
         FaissStore.load(tmp_path, expected_model="another-model")
+
+
+def test_extract_citations_accepts_lookalike_brackets_and_hyphens(indexed):
+    """gpt-oss writes 【doc-id】 and uses non-breaking hyphens: the citation must still be recognised."""
+    emb, store = indexed
+    retrieved = DenseRetriever(emb, store).retrieve("overtaking inside corner", 3)
+    for text in ("Alongside the mirror【dsg-1】.", "Alongside the mirror [dsg‑1].", "See [dsg-1, dsg-999]."):
+        assert [c.doc_id for c in extract_citations(text, retrieved)] == ["dsg-1"], text
