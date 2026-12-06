@@ -1,6 +1,13 @@
 from collections import Counter
 
-from pitwall.application.prepare_data import build_rosters, grouped_stratified_split, prepare, with_subject
+from pitwall.application.prepare_data import (
+    build_rosters,
+    fact_or_title_subject,
+    grouped_stratified_split,
+    merge_duplicate_texts,
+    prepare,
+    with_subject,
+)
 from pitwall.domain.models import StewardDecision
 
 NAMES = {"10": "Alex Martin", "27": "Sam Rivera", "5": "Kim Lee", "8": "Jo Park"}
@@ -19,10 +26,10 @@ def _decisions(n_events: int = 10) -> list[StewardDecision]:
                 title=f"Offence - Car {car} - causing a collision", kind="offence", date="2025-07-06",
                 car=car, driver=f"{car} - {NAMES[car]}", competitor="Example Racing F1 Team",
                 session="Race", time=f"15:{j:02d}",
-                fact=(f"Causing a collision with Car {other} at Turn {j + 1}." if j % 2 else
-                      f"Car {car} allegedly causing a collision with Car {other} at Turn {j + 1}."),
+                fact=(f"Causing a collision with Car {other} at Turn {e * 4 + j + 1}." if j % 2 else
+                      f"Car {car} allegedly causing a collision with Car {other} at Turn {e * 4 + j + 1}."),
                 infringement="Breach of Appendix L Chapter IV Article 2 d)", decision=decision,
-                reason=f"{NAMES[car]} moved left into Car {other} on the approach to Turn {j + 1}. "
+                reason=f"{NAMES[car]} moved left into Car {other} on the approach to Turn {e * 4 + j + 1}. "
                        f"The Stewards determined that Car {car} was predominantly to blame. Seen by Marco Referee.",
                 stewards=("Paula Steward Marco Referee",)))
         out.append(StewardDecision(doc_id=f"dec-2025-gp{e}-d9", url="x", season=2025, event=f"GP {e}",
@@ -70,3 +77,32 @@ def test_split_never_cuts_a_group_and_is_stratified():
     counts = Counter(r["split"] for r in rows)
     assert 125 <= counts["train"] <= 155 and 20 <= counts["test"] <= 40
     assert {r["split"] for r in rows if r["label"] == "b"} == {"train", "val", "test"}
+
+
+def test_decision_without_fact_uses_the_title_subject():
+    assert fact_or_title_subject("", "Infringement - Driver A - False Start") == ("False Start", True)
+    assert fact_or_title_subject("Driver A impeding Driver B", "x - y") == ("Driver A impeding Driver B", False)
+    assert fact_or_title_subject("", "Decision - Driver A") == ("", False)
+    d = StewardDecision(doc_id="dec-2025-hungarian-grand-prix-d34", url="u", season=2025, event="Hungarian GP",
+                        title="Infringement - Car 27 - False Start", kind="infringement", car="27",
+                        driver="27 - Sam Rivera", session="Race", time="15:03", fact="",
+                        decision="5 second time penalty.",
+                        reason="The Stewards reviewed in-car video evidence. Car 27 moved before the lights went out.")
+    data = prepare([d])
+    assert data.report["fact_taken_from_title"] == 1
+    assert data.examples[0]["text"].startswith("Driver A false Start.") or \
+        data.examples[0]["text"].startswith("Driver A false start.")
+    assert "Driver A moved before the lights went out." in data.examples[0]["text"]
+
+
+def test_identical_texts_share_a_split_and_label_conflicts_are_reported():
+    rows = [{"id": f"x{i}", "text": "Driver A crossed the pit exit white line.", "label": "reprimand" if i else
+             "time_penalty", "group": f"race{i}"} for i in range(3)]
+    rows += [{"id": f"y{i}", "text": f"Driver A incident number {i}.", "label": "reprimand", "group": f"other{i}"}
+             for i in range(30)]
+    rep = merge_duplicate_texts(rows)
+    assert rep["duplicate_texts"] == 1 and rep["examples_with_a_duplicate_text"] == 3
+    assert rep["duplicate_texts_with_different_labels"] == 1
+    assert "x0=time_penalty" in rep["different_label_examples"]
+    grouped_stratified_split(rows, seed=3)
+    assert len({r["split"] for r in rows if r["id"].startswith("x")}) == 1

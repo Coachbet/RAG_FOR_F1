@@ -3,7 +3,9 @@
 Per decision, the driver concerned by the decision is always "Driver A"; the other cars get the next letters in
 order of appearance. Names come from a roster built from the "No / Driver" field of every downloaded decision
 (so it covers reserve and rookie drivers too), and car numbers are replaced wherever they appear.
-Team names are replaced by "[team]" (a team identifies its two drivers).
+Team names are replaced by "[team]" (a team identifies its two drivers), including partial names written another
+way than in the "Competitor" field ("AMG Petronas" for "Mercedes-AMG PETRONAS F1 Team"): every distinctive word
+of a team name is replaced, in its original, Title and UPPER case.
 The stewards' names (signature block of every decision) are removed: they are real people, and they identify the
 race, so a model could learn the panel instead of the incident.
 """
@@ -22,6 +24,21 @@ _NUM = re.compile(r"\d{1,2}")
 # Short team names that appear in reasons; the full competitor names come from the decisions themselves.
 TEAM_NAMES = ["Red Bull Racing", "Racing Bulls", "Red Bull", "Ferrari", "Mercedes", "McLaren", "Aston Martin",
               "Williams", "Alpine", "Haas", "Kick Sauber", "Sauber", "Audi", "Cadillac", "Visa Cash App RB"]
+
+
+# Words of team names that are also ordinary words of a decision ("Red flag", "Racing incident"): never replaced.
+GENERIC_TEAM_WORDS = {"f1", "formula", "one", "team", "racing", "the", "and", "red", "app", "rb", "hp", "of"}
+
+
+def team_words(teams: list[str]) -> list[str]:
+    """Distinctive words of the team names: "Mercedes-AMG PETRONAS F1 Team" -> AMG, Mercedes, PETRONAS..."""
+    words = set()
+    for team in teams:
+        for w in re.split(r"[\s\-/]+", team or ""):
+            w = w.strip(".,()")
+            if len(w) >= 3 and not w.isdigit() and w.lower() not in GENERIC_TEAM_WORDS:
+                words |= {w, w.title(), w.upper()}
+    return sorted(words, key=len, reverse=True)
 
 
 def fold(text: str) -> str:
@@ -97,6 +114,7 @@ class Anonymiser:
                  if not any(team in m.group(2) for team in [*self.teams, *TEAM_NAMES] if team)}
         names = Anonymiser({**named, **self.roster})._name_patterns()
         teams = sorted(set(self.teams) | set(TEAM_NAMES), key=len, reverse=True)
+        team_word_pats = [re.compile(rf"(?<!\w){re.escape(w)}(?!\w)") for w in team_words(teams)]
         steward_pats = self._steward_patterns()
         out = {}
         for key, t in texts.items():
@@ -108,10 +126,12 @@ class Anonymiser:
             for team in teams:
                 if team:
                     t = re.sub(rf"(?<!\w){re.escape(team)}(?!\w)", "[team]", t)
+            for pat in team_word_pats:
+                t = pat.sub("[team]", t)
             for pat in steward_pats:
                 t = pat.sub("", t)
             t = re.sub(r"\s{2,}", " ", t).strip()
-            out[key] = re.sub(r"\[team\](?:\s+\[team\])+", "[team]", t)
+            out[key] = re.sub(r"\[team\](?:[\s\-/]+\[team\])+", "[team]", t)
         return out, letters
 
     @staticmethod
@@ -122,8 +142,15 @@ class Anonymiser:
         return f"{word} {ls[0]}" if len(ls) == 1 else f"{word} {', '.join(ls[:-1])} and {ls[-1]}"
 
     def residual_names(self, text: str) -> list[str]:
-        """Driver names (full, surname) or steward names still present: always empty after anonymise()."""
+        """Driver, steward or team names still present: always empty after anonymise().
+
+        Team words are searched in any case here (stricter than the replacement), so a team written in an
+        unexpected way shows up in the data report instead of passing silently.
+        """
         found = [p.pattern for p in self._steward_patterns() if p.search(text)]
+        teams = set(self.teams) | set(TEAM_NAMES)
+        found += [f"team:{w}" for w in {w.lower() for w in team_words(list(teams))}
+                  if re.search(rf"(?<!\w){re.escape(w)}(?!\w)", text, re.I)]
         for full in self.roster:
             for v in {full, full.split()[-1], fold(full), fold(full.split()[-1]), driver_code(full)}:
                 if len(v) > 2 and re.search(rf"(?<![\w-]){re.escape(v)}(?![\w-])", text):

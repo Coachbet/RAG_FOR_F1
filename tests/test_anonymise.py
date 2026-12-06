@@ -39,3 +39,21 @@ def test_steward_names_are_removed():
 
 def test_fold():
     assert fold("Hülkenberg Pérez") == "Hulkenberg Perez"
+
+
+def test_team_written_differently_from_the_competitor_field():
+    anon = Anonymiser(ROSTER, ["Mercedes-AMG PETRONAS F1 Team", "Red Bull Racing"])
+    texts = {"reason": "The team manager of AMG Petronas explained the call. Mercedes-AMG agreed. "
+                       "Under the Red flag, Red Bull stayed out. It was a Racing incident at the start."}
+    out, _ = anon.anonymise(texts, primary_car="10")
+    r = out["reason"]
+    assert "AMG" not in r and "Petronas" not in r and "Mercedes" not in r and "Bull" not in r
+    assert "The team manager of [team] explained" in r and "[team] agreed" in r
+    assert "Under the Red flag" in r and "Racing incident" in r            # ordinary words are kept
+    assert anon.residual_names(r) == []
+
+
+def test_residual_check_sees_team_names():
+    anon = Anonymiser(ROSTER, ["Mercedes-AMG PETRONAS F1 Team"])
+    assert "team:petronas" in anon.residual_names("help from petronas engineers")
+    assert anon.residual_names("Driver A spun at Turn 4.") == []

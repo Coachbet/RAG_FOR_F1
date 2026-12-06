@@ -6,8 +6,10 @@ Steps (each one is counted in the data report, so every dropped decision is acco
 3. label automatically from the "Decision" field (`outcome_label`), then apply the human overrides
    (data/ft/label_overrides.csv: doc_id,label[,note], label "drop" removes the example);
 4. classifier input = Fact + descriptive sentences of the Reason, verdict words removed (`redact_outcome`);
+   some decisions have no "Fact" field: the subject of the title is used instead ("False Start");
 5. split 70/15/15, stratified by label and GROUPED by incident (two decisions about the same incident, e.g. one
-   per driver, always land in the same split), with a fixed seed;
+   per driver, always land in the same split) AND by identical input text (the same standard wording at two
+   different races must not be in train and in test, or the test score is inflated), with a fixed seed;
 6. RAG documents = the anonymised decisions (with their outcome, that is what a precedent is) EXCEPT the
    decisions of the classifier test split, so the RAG cannot hand the answer to the test set.
 """
@@ -40,6 +42,56 @@ def with_subject(fact: str) -> str:
     if not fact or re.match(r"(?:Driver|Car) A\b", fact):
         return fact
     return "Driver A " + fact[:1].lower() + fact[1:]
+
+
+def fact_or_title_subject(fact: str, title: str) -> tuple[str, bool]:
+    """The Fact, or, when the decision has no Fact field, the subject of its (anonymised) title.
+
+    "Infringement - Driver A - False Start" -> "False Start". Only the subject is used: the document kind
+    ("Infringement" / "Decision") would leak the label.
+    """
+    if " ".join((fact or "").split()):
+        return fact, False
+    subject = (title or "").split(" - ")[-1].strip()
+    return (subject, True) if subject and not re.fullmatch(r"(?:Driver|Car)s? [A-Z]", subject) else ("", False)
+
+
+def normalise_text(text: str) -> str:
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).split())
+
+
+def merge_duplicate_texts(rows: list[dict]) -> dict:
+    """Put every example with the same normalised text in the same split group (union-find over groups).
+
+    Returns counts for the data report, including identical texts that received different labels.
+    """
+    parent: dict[str, str] = {}
+
+    def find(g: str) -> str:
+        parent.setdefault(g, g)
+        while parent[g] != g:
+            parent[g] = parent[parent[g]]
+            g = parent[g]
+        return g
+
+    by_text: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        by_text[normalise_text(r["text"])].append(r)
+    for same in by_text.values():
+        for r in same[1:]:
+            a, b = find(same[0]["group"]), find(r["group"])
+            if a != b:
+                parent[max(a, b)] = min(a, b)
+    for r in rows:
+        r["group"] = find(r["group"])
+    dups = [same for same in by_text.values() if len(same) > 1]
+    conflicts = [same for same in dups if len({r["label"] for r in same}) > 1]
+    return {
+        "duplicate_texts": len(dups),
+        "examples_with_a_duplicate_text": sum(len(s) for s in dups),
+        "duplicate_texts_with_different_labels": len(conflicts),
+        "different_label_examples": sorted(f"{r['id']}={r['label']}" for s in conflicts for r in s),
+    }
 
 
 def build_rosters(decisions: list[StewardDecision]) -> dict[int, dict[str, str]]:
@@ -107,7 +159,9 @@ def prepare(decisions: list[StewardDecision], overrides: dict[str, str] | None =
         if label not in LABEL_NAMES:
             report["dropped_unmapped_outcome"] += 1
             continue
-        text = redact_outcome(with_subject(fields["fact"]), fields["reason"])
+        fact, from_title = fact_or_title_subject(fields["fact"], fields["title"])
+        report["fact_taken_from_title"] += from_title
+        text = redact_outcome(with_subject(fact), fields["reason"])
         if len(text.split()) < min_words:
             report["dropped_too_short"] += 1
             continue
@@ -122,6 +176,7 @@ def prepare(decisions: list[StewardDecision], overrides: dict[str, str] | None =
         })
         kept_decisions.append((d, fields, label))
 
+    duplicates = merge_duplicate_texts(rows)
     grouped_stratified_split(rows, seed=seed)
     split_of = {r["id"]: r["split"] for r in rows}
 
@@ -152,6 +207,7 @@ def prepare(decisions: list[StewardDecision], overrides: dict[str, str] | None =
         "overrides_applied": sum(1 for r in rows if r["id"] in overrides),
     })
     report_dict = dict(report)
+    report_dict.update(duplicates)
     report_dict["labels"] = dict(Counter(r["label"] for r in rows))
     report_dict["splits"] = {s: dict(Counter(r["label"] for r in rows if r["split"] == s)) for s in SPLITS}
     report_dict["sessions"] = dict(Counter(r["session"] for r in rows))
