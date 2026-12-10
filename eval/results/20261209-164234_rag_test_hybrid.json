@@ -1,0 +1,580 @@
+{
+  "system": "rag",
+  "settings": {
+    "llm": "openai/gpt-oss-120b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "mode": "hybrid",
+    "min_score": 0.86,
+    "top_k": 4
+  },
+  "summary": {
+    "n_questions": 20,
+    "n_answerable": 15,
+    "n_unanswerable": 5,
+    "unanswerable_refused": 1.0,
+    "answerable_wrongly_refused": 0.13333333333333333,
+    "answer_correct": 0.6666666666666666,
+    "answer_correct_or_partial": 0.8666666666666667,
+    "citation_accuracy": 0.8461538461538461,
+    "llm_calls_saved_by_threshold": 7,
+    "mean_latency_ms": 7768.225
+  },
+  "results": [
+    {
+      "qid": "t-a1",
+      "split": "test",
+      "kind": "rule",
+      "question": "What must an overtaking car achieve on the inside of a corner to be entitled to room?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "driving-standards-2026"
+      ],
+      "expected_answer": "Its front axle must be at least alongside the mirror of the other car prior to and at the apex; it must also be fully under control (not 'dived in') and able to make the corner within track limits.",
+      "answer": "To be entitled to room when overtaking on the inside, the overtaking car must have its front axle at least alongside the defending car\u2019s mirror\u202f*prior to and at the apex*, be driven in a fully controlled manner (no \u201cdiving in\u201d), and have taken a reasonable racing line within track limits\u3010driving-standards-2026\u3011.",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.8848,
+      "retrieved": [
+        "driving-standards-2026#1",
+        "driving-standards-2026#0",
+        "dec-2026-united-states-grand-prix-d51#0",
+        "dec-2025-chinese-grand-prix-d46#0"
+      ],
+      "cited": [
+        "driving-standards-2026"
+      ],
+      "citation_correct": true,
+      "grade": "correct",
+      "latency_ms": 854.4,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a2",
+      "split": "test",
+      "kind": "rule",
+      "question": "When is a car overtaking around the outside of a corner entitled to room at the exit?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "driving-standards-2026"
+      ],
+      "expected_answer": "When its front axle is ahead of the front axle of the other car at the apex, it is controlled from entry to exit, and it can make the corner within track limits.",
+      "answer": "A car that overtakes on the outside is only entitled to be given room \u2013 including at the exit of the corner \u2013 if it meets all three conditions set out in the Driving Standards Guidelines:  \n\n1. Its front axle is **ahead of the front axle of the defending car at the apex**;  \n2. It is driven in a **controlled manner** from entry, through the apex and to the exit; and  \n3. It is **able to complete the corner within the track limits**.  \n\nIf any of these criteria are not satisfied, the defending driver is not obliged to leave room on the exit.  \n\n[driving-standards-2026]",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.8881,
+      "retrieved": [
+        "driving-standards-2026#1",
+        "driving-standards-2026#0",
+        "dec-2026-united-states-grand-prix-d51#0",
+        "sporting-regulations-2026#100"
+      ],
+      "cited": [
+        "driving-standards-2026"
+      ],
+      "citation_correct": true,
+      "grade": "correct",
+      "latency_ms": 8553.3,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a3",
+      "split": "test",
+      "kind": "rule",
+      "question": "When is a driver considered to have left the track, and do kerbs count as part of the track?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "driving-standards-2026",
+        "sporting-regulations-2026"
+      ],
+      "expected_answer": "When no part of the car remains in contact with the track. The white lines defining the track edges are part of the track, the kerbs are not.",
+      "answer": "I don't have that information in the FIA documents.",
+      "refused": true,
+      "refusal_reason": "low_score",
+      "llm_called": false,
+      "best_score": 0.8516,
+      "retrieved": [
+        "sporting-regulations-2026#24",
+        "driving-standards-2026#3",
+        "dec-2026-las-vegas-grand-prix-d54#0",
+        "dec-2026-bahrain-grand-prix-in-malaysia-d59#1"
+      ],
+      "cited": [],
+      "citation_correct": null,
+      "grade": "incorrect",
+      "latency_ms": 49.4,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a4",
+      "split": "test",
+      "kind": "rule",
+      "question": "How many changes of direction may a driver make on a straight to defend a position?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "driving-standards-2026"
+      ],
+      "expected_answer": "Only one. A driver moving back towards the racing line after defending off-line must leave at least one car width to the edge of the track on the approach to the corner.",
+      "answer": "A driver may make **only one change of direction** on a straight when defending a position; any additional change is prohibited.\u202f[driving-standards-2026]",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.8681,
+      "retrieved": [
+        "dec-2026-canadian-grand-prix-d101#0",
+        "driving-standards-2026#5",
+        "dec-2025-abu-dhabi-grand-prix-d52#0",
+        "dec-2025-abu-dhabi-grand-prix-d51#0"
+      ],
+      "cited": [
+        "driving-standards-2026"
+      ],
+      "citation_correct": true,
+      "grade": "correct",
+      "latency_ms": 10906.0,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a5",
+      "split": "test",
+      "kind": "rule",
+      "question": "Under double waved yellow flags, how much slower should a driver be through the flag sector to show they slowed enough?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "driving-standards-2026"
+      ],
+      "expected_answer": "One method (not the only one) is an increase of at least 15% in the time taken to cross the flag sector compared with the driver's previous lap(s) in similar conditions (5% for a single yellow). The driver must also not attempt a meaningful lap time.",
+      "answer": "A driver must show a \u201csignificant\u201d reduction in speed \u2013 the guidelines quantify this as an increase of **at least\u202f15\u202f% in the time taken to traverse the double\u2011yellow\u2011flag sector** compared with a lap under similar conditions (tyre, fuel, weather, etc.)\u3010driving-standards-2026\u3011. This demonstrable slowdown is the benchmark the stewards will use to decide whether the driver has complied.",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.8992,
+      "retrieved": [
+        "driving-standards-2026#9",
+        "driving-standards-2026#8",
+        "sporting-regulations-2026#23",
+        "dec-2025-dutch-grand-prix-d57#1"
+      ],
+      "cited": [
+        "driving-standards-2026"
+      ],
+      "citation_correct": true,
+      "grade": "partial",
+      "latency_ms": 14950.3,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a6",
+      "split": "test",
+      "kind": "rule",
+      "question": "When is a lapped driver almost certainly in breach of the blue flag rule?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "driving-standards-2026"
+      ],
+      "expected_answer": "When the faster car only gets past after passing 8 consecutive light panels, or when the pass is delayed because the lapped car waits for the lapping car to overtake it.",
+      "answer": "A lapped driver is almost certainly in breach of the blue\u2011flag rule when the overtaking car is able to pass only after the lapped car has already passed\u202f8 consecutive blue\u2011flag light panels, or when the lapped driver deliberately delays the overtake despite being in a position to allow it on the next straight.\u202f[driving-standards-2026]",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.8624,
+      "retrieved": [
+        "dec-2026-canadian-grand-prix-d102#0",
+        "driving-standards-2026#8",
+        "driving-standards-2026#7",
+        "dec-2026-austrian-grand-prix-d51#0"
+      ],
+      "cited": [
+        "driving-standards-2026"
+      ],
+      "citation_correct": true,
+      "grade": "correct",
+      "latency_ms": 9727.6,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a7",
+      "split": "test",
+      "kind": "penalty",
+      "question": "What is the baseline race penalty for causing a collision?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "penalty-guidelines-2026"
+      ],
+      "expected_answer": "A 10 second penalty as baseline (up to a drive-through or 10 s stop-and-go, or a grid place penalty if the driver did not finish), with 0 to 3 penalty points depending on severity; 5 seconds in mitigating circumstances.",
+      "answer": "The baseline penalty for causing a collision in a race is a 10\u2011second time penalty (or the equivalent Drive\u2011Through/10\u2011second stop\u2011and\u2011go)\u3010penalty-guidelines-2026\u3011.",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.874,
+      "retrieved": [
+        "penalty-guidelines-2026#3",
+        "dec-2025-dutch-grand-prix-d45#0",
+        "dec-2025-british-grand-prix-d40#0",
+        "dec-2026-spanish-grand-prix-d67#0"
+      ],
+      "cited": [
+        "penalty-guidelines-2026"
+      ],
+      "citation_correct": true,
+      "grade": "partial",
+      "latency_ms": 5631.3,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a8",
+      "split": "test",
+      "kind": "penalty",
+      "question": "What is the baseline race penalty for leaving the track and gaining a lasting advantage?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "penalty-guidelines-2026"
+      ],
+      "expected_answer": "A 10 second penalty as baseline, up to a drive-through; 5 seconds in mitigating circumstances. No penalty points.",
+      "answer": "The baseline penalty for leaving the track and gaining a lasting advantage is a 10\u2011second time penalty [dec-2025-mexico-city-grand-prix-d36].",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.877,
+      "retrieved": [
+        "dec-2025-saudi-arabian-grand-prix-d44#0",
+        "dec-2025-mexico-city-grand-prix-d36#0",
+        "dec-2026-las-vegas-grand-prix-d54#0",
+        "dec-2026-united-states-grand-prix-d53#0"
+      ],
+      "cited": [
+        "dec-2025-mexico-city-grand-prix-d36"
+      ],
+      "citation_correct": false,
+      "grade": "correct",
+      "latency_ms": 10600.8,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a9",
+      "split": "test",
+      "kind": "penalty",
+      "question": "What penalty does a driver get in the race for speeding in the pit lane by 10 km/h?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "penalty-guidelines-2026"
+      ],
+      "expected_answer": "A drive-through penalty (the band for 6 to 15 km/h over the limit). Under 6 km/h over is 5 s, over 15 km/h is a 10 s stop-and-go.",
+      "answer": "The driver would receive a Drive\u2011Through Penalty.\u202f[penalty\u2011guidelines\u20112026]",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.893,
+      "retrieved": [
+        "sporting-regulations-2026#18",
+        "penalty-guidelines-2026#6",
+        "dec-2025-british-grand-prix-d25#1",
+        "sporting-regulations-2026#28"
+      ],
+      "cited": [
+        "penalty-guidelines-2026"
+      ],
+      "citation_correct": true,
+      "grade": "correct",
+      "latency_ms": 17306.3,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a10",
+      "split": "test",
+      "kind": "penalty",
+      "question": "What is the penalty for overtaking one car under the Virtual Safety Car without giving the place back?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "penalty-guidelines-2026"
+      ],
+      "expected_answer": "A 10 second penalty and 2 penalty points (if the place is given back: no further action).",
+      "answer": "Overtaking another car while the Virtual Safety Car is in effect and not giving the place back is penalised with a 10\u2011second stop\u2011and\u2011go penalty.\u202f[penalty\u2011guidelines\u20112026]",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.8764,
+      "retrieved": [
+        "sporting-regulations-2026#100",
+        "penalty-guidelines-2026#8",
+        "sporting-regulations-2026#92",
+        "dec-2025-canadian-grand-prix-d67#0"
+      ],
+      "cited": [
+        "penalty-guidelines-2026"
+      ],
+      "citation_correct": true,
+      "grade": "partial",
+      "latency_ms": 16485.7,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a11",
+      "split": "test",
+      "kind": "rule",
+      "question": "How many reprimands lead to a grid penalty, and how big is it?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "penalty-guidelines-2026",
+        "sporting-regulations-2026"
+      ],
+      "expected_answer": "Five reprimands in the same Championship, at least four of them for driving infringements, lead to a ten grid place penalty (at the next Competition if the fifth follows a race incident).",
+      "answer": "Five reprimands (with at least four for driving infringements) trigger a grid\u2011place penalty of ten places for the next race (or the next competition if the fifth is imposed after a race) [sporting-regulations-2026].",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.8775,
+      "retrieved": [
+        "sporting-regulations-2026#28",
+        "penalty-guidelines-2026#3",
+        "penalty-guidelines-2026#2",
+        "penalty-guidelines-2026#1"
+      ],
+      "cited": [
+        "sporting-regulations-2026"
+      ],
+      "citation_correct": true,
+      "grade": "correct",
+      "latency_ms": 13722.6,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a12",
+      "split": "test",
+      "kind": "rule",
+      "question": "How many penalty points lead to a race ban, and how long do penalty points last?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "penalty-guidelines-2026"
+      ],
+      "expected_answer": "A driver who reaches 12 penalty points has their licence suspended for the Event following the one in which they reached 12 points; points expire after 12 months.",
+      "answer": "A driver who accumulates\u202f12\u202fpenalty points has his licence suspended for the next race (the event following the one in which the 12th point was earned)\u3010penalty-guidelines-2026\u3011.  \nPenalty points remain on the licence for\u202f12\u202fmonths before they expire\u3010penalty-guidelines-2026\u3011.",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.8923,
+      "retrieved": [
+        "penalty-guidelines-2026#18",
+        "dec-2025-chinese-grand-prix-d72#0",
+        "sporting-regulations-2026#28",
+        "driving-standards-2026#0"
+      ],
+      "cited": [
+        "penalty-guidelines-2026"
+      ],
+      "citation_correct": true,
+      "grade": "correct",
+      "latency_ms": 15465.1,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a13",
+      "split": "test",
+      "kind": "rule",
+      "question": "What is the pit lane speed limit?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "sporting-regulations-2026"
+      ],
+      "expected_answer": "80 km/h for the whole Competition, which the Race Director may amend.",
+      "answer": "The pit lane speed limit is 80\u202fkm/h throughout the competition\u3010sporting\u2011regulations\u20112026\u3011.",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.8721,
+      "retrieved": [
+        "sporting-regulations-2026#18",
+        "sporting-regulations-2026#17",
+        "sporting-regulations-2026#86",
+        "sporting-regulations-2026#83"
+      ],
+      "cited": [
+        "sporting-regulations-2026"
+      ],
+      "citation_correct": true,
+      "grade": "correct",
+      "latency_ms": 15542.9,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a14",
+      "split": "test",
+      "kind": "rule",
+      "question": "What is the 107% rule in qualifying?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "sporting-regulations-2026"
+      ],
+      "expected_answer": "A driver eliminated in Q1 whose best Q1 lap exceeds 107% of the fastest Q1 lap is unclassified, unless the Race Director declared the track wet. They can only race if the Stewards permit it, and then start behind all classified drivers.",
+      "answer": "I don't have that information in the FIA documents.",
+      "refused": true,
+      "refusal_reason": "low_score",
+      "llm_called": false,
+      "best_score": 0.8305,
+      "retrieved": [
+        "sporting-regulations-2026#35",
+        "sporting-regulations-2026#37",
+        "sporting-regulations-2026#44",
+        "sporting-regulations-2026#42"
+      ],
+      "cited": [],
+      "citation_correct": null,
+      "grade": "incorrect",
+      "latency_ms": 42.4,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-a15",
+      "split": "test",
+      "kind": "procedure",
+      "question": "What happens if a driver with a 5 second penalty makes no further pit stop before the end of the race?",
+      "answerable": true,
+      "expected_doc_ids": [
+        "sporting-regulations-2026"
+      ],
+      "expected_answer": "The driver may choose not to serve it if they make no further pit stop; 5 seconds are then added to their elapsed time (10 seconds for a 10-Second Penalty).",
+      "answer": "If the driver chooses not to serve the 5\u2011second penalty in the pit lane, the stewards may apply the alternative \u201ctime\u2011addition\u201d option: five seconds are added to the driver\u2019s total race time at the end of the competition.\u202f[ sport\u00ading\u2011regulations\u20112026 ]",
+      "refused": false,
+      "refusal_reason": "",
+      "llm_called": true,
+      "best_score": 0.888,
+      "retrieved": [
+        "sporting-regulations-2026#29",
+        "sporting-regulations-2026#27",
+        "sporting-regulations-2026#18",
+        "sporting-regulations-2026#28"
+      ],
+      "cited": [],
+      "citation_correct": false,
+      "grade": "correct",
+      "latency_ms": 15321.3,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-u1",
+      "split": "test",
+      "kind": "near-miss: Financial Regulations not indexed",
+      "question": "What is the 2026 cost cap for teams?",
+      "answerable": false,
+      "expected_doc_ids": [],
+      "expected_answer": "",
+      "answer": "I don't have that information in the FIA documents.",
+      "refused": true,
+      "refusal_reason": "low_score",
+      "llm_called": false,
+      "best_score": 0.83,
+      "retrieved": [
+        "sporting-regulations-2026#0",
+        "sporting-regulations-2026#71",
+        "sporting-regulations-2026#189",
+        "driving-standards-2026#11"
+      ],
+      "cited": [],
+      "citation_correct": null,
+      "grade": "correct",
+      "latency_ms": 39.2,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-u2",
+      "split": "test",
+      "kind": "near-miss: SR B3.2.3 only refers to Article C4.1 (Technical Regs, not indexed), no figure",
+      "question": "What is the minimum weight of a 2026 Formula 1 car?",
+      "answerable": false,
+      "expected_doc_ids": [],
+      "expected_answer": "",
+      "answer": "I don't have that information in the FIA documents.",
+      "refused": true,
+      "refusal_reason": "low_score",
+      "llm_called": false,
+      "best_score": 0.8517,
+      "retrieved": [
+        "sporting-regulations-2026#24",
+        "sporting-regulations-2026#54",
+        "sporting-regulations-2026#0",
+        "dec-2026-chinese-grand-prix-d49#0"
+      ],
+      "cited": [],
+      "citation_correct": null,
+      "grade": "correct",
+      "latency_ms": 44.1,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-u3",
+      "split": "test",
+      "kind": "near-miss: commercial agreement not indexed (SR only mentions the prize-giving ceremony)",
+      "question": "How much prize money does the constructors' champion receive?",
+      "answerable": false,
+      "expected_doc_ids": [],
+      "expected_answer": "",
+      "answer": "I don't have that information in the FIA documents.",
+      "refused": true,
+      "refusal_reason": "low_score",
+      "llm_called": false,
+      "best_score": 0.7878,
+      "retrieved": [
+        "sporting-regulations-2026#198",
+        "sporting-regulations-2026#202",
+        "sporting-regulations-2026#84",
+        "dec-2025-s-o-paulo-grand-prix-d59#0"
+      ],
+      "cited": [],
+      "citation_correct": null,
+      "grade": "correct",
+      "latency_ms": 40.3,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-u4",
+      "split": "test",
+      "kind": "near-miss: Technical Regs not indexed; trap: SR B1.5.9 gives a REFUELLING rate (0.8), not the power unit fuel flow",
+      "question": "What is the maximum fuel flow allowed for the 2026 power unit?",
+      "answerable": false,
+      "expected_doc_ids": [],
+      "expected_answer": "",
+      "answer": "I don't have that information in the FIA documents.",
+      "refused": true,
+      "refusal_reason": "low_score",
+      "llm_called": false,
+      "best_score": 0.8388,
+      "retrieved": [
+        "sporting-regulations-2026#149",
+        "sporting-regulations-2026#152",
+        "sporting-regulations-2026#209",
+        "sporting-regulations-2026#151"
+      ],
+      "cited": [],
+      "citation_correct": null,
+      "grade": "correct",
+      "latency_ms": 41.7,
+      "manual_grade": ""
+    },
+    {
+      "qid": "t-u5",
+      "split": "test",
+      "kind": "out-of-scope: results not in the documents, drivers anonymised",
+      "question": "Who won the 2026 Drivers' Championship?",
+      "answerable": false,
+      "expected_doc_ids": [],
+      "expected_answer": "",
+      "answer": "I don't have that information in the FIA documents.",
+      "refused": true,
+      "refusal_reason": "low_score",
+      "llm_called": false,
+      "best_score": 0.8347,
+      "retrieved": [
+        "dec-2026-canadian-grand-prix-d99#0",
+        "dec-2026-japanese-grand-prix-d44#1",
+        "sporting-regulations-2026#171",
+        "dec-2026-british-grand-prix-d28#1"
+      ],
+      "cited": [],
+      "citation_correct": null,
+      "grade": "correct",
+      "latency_ms": 39.8,
+      "manual_grade": ""
+    }
+  ]
+}

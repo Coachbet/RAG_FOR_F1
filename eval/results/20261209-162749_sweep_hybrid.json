@@ -1,0 +1,357 @@
+{
+  "mode": "hybrid",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "suggested_min_score": 0.86,
+  "rows": [
+    {
+      "threshold": 0.5,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.51,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.52,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.53,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.54,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.55,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.56,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.57,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.58,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.59,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.61,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.62,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.63,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.64,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.65,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.66,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.67,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.68,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.69,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.71,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.72,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.73,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.74,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.75,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.76,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.77,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.78,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.79,
+      "decision_accuracy": 0.42857142857142855,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "decision_accuracy": 0.5,
+      "unanswerable_refused": 0.125,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.81,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 0.25,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.82,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 0.25,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.83,
+      "decision_accuracy": 0.6428571428571429,
+      "unanswerable_refused": 0.375,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.84,
+      "decision_accuracy": 0.6428571428571429,
+      "unanswerable_refused": 0.375,
+      "answerable_wrongly_refused": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "decision_accuracy": 0.7142857142857143,
+      "unanswerable_refused": 0.625,
+      "answerable_wrongly_refused": 0.16666666666666666
+    },
+    {
+      "threshold": 0.86,
+      "decision_accuracy": 0.8571428571428571,
+      "unanswerable_refused": 0.875,
+      "answerable_wrongly_refused": 0.16666666666666666
+    },
+    {
+      "threshold": 0.87,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 0.875,
+      "answerable_wrongly_refused": 0.8333333333333334
+    },
+    {
+      "threshold": 0.88,
+      "decision_accuracy": 0.6428571428571429,
+      "unanswerable_refused": 1.0,
+      "answerable_wrongly_refused": 0.8333333333333334
+    },
+    {
+      "threshold": 0.89,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 1.0,
+      "answerable_wrongly_refused": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 1.0,
+      "answerable_wrongly_refused": 1.0
+    },
+    {
+      "threshold": 0.91,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 1.0,
+      "answerable_wrongly_refused": 1.0
+    },
+    {
+      "threshold": 0.92,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 1.0,
+      "answerable_wrongly_refused": 1.0
+    },
+    {
+      "threshold": 0.93,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 1.0,
+      "answerable_wrongly_refused": 1.0
+    },
+    {
+      "threshold": 0.94,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 1.0,
+      "answerable_wrongly_refused": 1.0
+    },
+    {
+      "threshold": 0.95,
+      "decision_accuracy": 0.5714285714285714,
+      "unanswerable_refused": 1.0,
+      "answerable_wrongly_refused": 1.0
+    }
+  ],
+  "best_scores": {
+    "d-a1": 0.8433372974395752,
+    "d-a2": 0.8652551174163818,
+    "d-a3": 0.8659491539001465,
+    "d-a4": 0.8850064873695374,
+    "d-a5": 0.8658626675605774,
+    "d-u1": 0.855144739151001,
+    "d-u2": 0.7921451330184937,
+    "d-u3": 0.8760256767272949,
+    "d-a6": 0.8627439737319946,
+    "d-u4": 0.8206418752670288,
+    "d-u5": 0.8400287628173828,
+    "d-u6": 0.853865385055542,
+    "d-u7": 0.844402015209198,
+    "d-u8": 0.8073651790618896
+  },
+  "questions": {
+    "d-a1": {
+      "answerable": true,
+      "question": "How long is a Formula 1 Grand Prix race?"
+    },
+    "d-a2": {
+      "answerable": true,
+      "question": "What is the maximum time a race can last, including suspensions?"
+    },
+    "d-a3": {
+      "answerable": true,
+      "question": "What is the difference between a drive-through and a stop-and-go penalty?"
+    },
+    "d-a4": {
+      "answerable": true,
+      "question": "What is the baseline race penalty for failing to slow for double yellow flags?"
+    },
+    "d-a5": {
+      "answerable": true,
+      "question": "How are track limits violations handled during a race?"
+    },
+    "d-u1": {
+      "answerable": false,
+      "question": "What is the minimum age to obtain an FIA Super Licence?"
+    },
+    "d-u2": {
+      "answerable": false,
+      "question": "How many wind tunnel hours does the last-placed team get?"
+    },
+    "d-u3": {
+      "answerable": false,
+      "question": "What is the penalty in Formula 2 for causing a collision?"
+    },
+    "d-a6": {
+      "answerable": true,
+      "question": "How many days of testing of previous cars (TPC) may a team run per year?"
+    },
+    "d-u4": {
+      "answerable": false,
+      "question": "How many championship points does the winner of a Grand Prix score?"
+    },
+    "d-u5": {
+      "answerable": false,
+      "question": "What is the minimum tyre pressure teams must run in the race?"
+    },
+    "d-u6": {
+      "answerable": false,
+      "question": "What is the minimum time a pit stop must last?"
+    },
+    "d-u7": {
+      "answerable": false,
+      "question": "What is the maximum speed of the Safety Car?"
+    },
+    "d-u8": {
+      "answerable": false,
+      "question": "What is the maximum power of the MGU-K in 2026?"
+    }
+  }
+}
