@@ -25,3 +25,7 @@ models/
 
 # OS
 .DS_Store
+
+# React front end
+app/web/node_modules/
+app/web/dist/
