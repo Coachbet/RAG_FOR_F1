@@ -19,9 +19,9 @@ decide, and stewarding is subjective.
 
 | Deliverable | Where |
 |---|---|
-| Public demo (Gradio, Hugging Face Space) | `https://huggingface.co/spaces/<user>/pitwall-ai` (TODO) |
+| Public demo | Website on Google Cloud Run: `<URL to add>` (TODO). The same app in Gradio runs locally with `make app` (see "Why no Hugging Face Space" below) |
 | Code (this repo) + reproducible notebook | `notebooks/pitwall_reproduce.ipynb` |
-| Report (5 pages, PDF) | `reports/` (TODO) |
+| Report (5 pages, PDF) | `reports/` (TODO: add the final PDF) |
 
 | Member | Role |
 |---|---|
@@ -47,6 +47,19 @@ make ask Q="What must an overtaking car achieve on the inside of a corner?"
 make app              # Gradio demo on http://127.0.0.1:7860
 ```
 
+**Intel Mac (x86_64).** The pinned `torch` has no wheel for this platform, so `make install` fails. A working
+local setup, for the Gradio demo only (tested on macOS, Python 3.11):
+
+```bash
+uv sync --python 3.11 --no-dev --no-install-package torch
+uv pip install "torch==2.2.2" "numpy<2" "pandas<2.3" "transformers==4.46.3" "sentence-transformers==3.3.1"
+cp .env.example .env            # then put GROQ_API_KEY in it
+.venv/bin/python app.py         # not `make app` / `uv run`: they would re-sync and reinstall torch
+```
+
+Copy `index.faiss`, `chunks.jsonl` and `meta.json` into `data/index/` and the trained classifier into
+`models/classifier/` (both are git-ignored). Do not commit the changes this makes to `uv.lock`.
+
 `make help` lists every target. Full pipeline, in order:
 
 | Step | Command | Output |
@@ -60,7 +73,7 @@ make app              # Gradio demo on http://127.0.0.1:7860
 | Evaluate (TEST) | `make eval` / `make eval-baseline` | `eval/results/` + `results.md` |
 | Fine-tune + baselines | `make train` / `make train-curve` | `models/classifier/`, `eval/results/` |
 | Report figures | `make figures` | `reports/figures/*.png` |
-| Deploy | `make space-push SPACE=<user>/pitwall-ai` | the public Space |
+| Deploy (Hugging Face, see below) | `make space-push SPACE=<user>/pitwall-ai` | the Space (needs a paid plan) |
 
 ---
 
@@ -164,7 +177,14 @@ app.py                 Gradio demo (Hugging Face Space)
 tests/                 offline unit tests with fake adapters
 ```
 
-## Deployment on Hugging Face Spaces
+## Why no Hugging Face Space
+
+The course brief asks for a free Gradio Space. Hugging Face has since made Gradio and Docker Spaces a paid
+feature (PRO plan); only Static Spaces stay free, so we could not create one. The public demo is the website
+deployed on Google Cloud Run (`make deploy`), which runs the same pipeline as `app.py`. The Gradio app is kept in the
+repository, runs locally with `make app`, and the commands below deploy it to a Space for anyone with a paid account.
+
+## Deployment on Hugging Face Spaces (paid plan)
 
 ```bash
 uv run hf auth login                       # once, with a WRITE token from huggingface.co/settings/tokens
