@@ -55,3 +55,18 @@
 | rag | 100% | 13% | 67% | 80% | 85% | 7 |
 | no_rag | 60% | 0% | 20% | 33% | 0% | 0 |
 
+### Classifier (held-out test set and hand-written hard set)
+| Model | Test accuracy | Test macro-F1 | Hard accuracy | Hard macro-F1 |
+|---|---|---|---|---|
+| majority class | 37% | 0.14 | n/a | n/a |
+| base model (no fine-tuning) | 30% | 0.17 | n/a | n/a |
+| zero-shot embeddings (intfloat/multilingual-e5-small) | 23% | 0.14 | n/a | n/a |
+| plain prompt (groq/openai/gpt-oss-120b) | 42% | 0.32 | n/a | n/a |
+| fine-tuned DistilBERT | 42% | 0.33 | n/a | n/a |
+
+| Training examples | Test accuracy | Hard accuracy |
+|---|---|---|
+| 50 | 44% | nan% |
+| 150 | 37% | nan% |
+| 212 | 33% | nan% |
+
