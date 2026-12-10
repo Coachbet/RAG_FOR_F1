@@ -6,6 +6,8 @@ Vectors are L2-normalised: the dot product is then the cosine similarity.
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 
@@ -14,7 +16,9 @@ class SentenceTransformerEmbedder:
         from sentence_transformers import SentenceTransformer  # imported lazily: heavy
 
         self.name = model_name
-        self.model = SentenceTransformer(model_name, device=device)
+        # CPU by default: the model is small, and torch's Apple GPU backend (mps) crashes on macOS 14.
+        # Set EMBEDDING_DEVICE=mps or cuda to use a GPU.
+        self.model = SentenceTransformer(model_name, device=device or os.environ.get("EMBEDDING_DEVICE", "cpu"))
         lower = model_name.lower()
         self._e5 = "e5" in lower
         self._bge = "bge" in lower and "m3" not in lower

@@ -18,12 +18,14 @@ from pitwall.domain.models import LabelledText
 
 
 def _device():
+    """cuda if available, else cpu. Apple's GPU (mps) only on request (CLASSIFIER_DEVICE=mps): torch's mps
+    backend crashes the whole process on macOS 14."""
+    import os
+
     import torch
-    if torch.cuda.is_available():
-        return "cuda"
-    if torch.backends.mps.is_available():
-        return "mps"
-    return "cpu"
+    if os.environ.get("CLASSIFIER_DEVICE"):
+        return os.environ["CLASSIFIER_DEVICE"]
+    return "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def set_seed(seed: int) -> None:
