@@ -56,12 +56,12 @@ def ask(q: Question):
         return {"error": f"The assistant is unavailable: {type(e).__name__}: {e}"}
     return {
         "text": clean(a.text),
-        "refused": a.refused,
+        "refused": bool(a.refused),
         "refusal_reason": a.refusal_reason,
-        "best_score": round(max((r.score for r in a.retrieved), default=0.0), 3),
-        "threshold": settings.min_score,
-        "latency_ms": round(a.latency_ms),
-        "citations": [{"doc_id": c.doc_id, "title": c.title, "url": c.url, "score": round(c.score, 3)}
+        "best_score": round(float(max((r.score for r in a.retrieved), default=0.0)), 3),
+        "threshold": float(settings.min_score),
+        "latency_ms": round(float(a.latency_ms)),
+        "citations": [{"doc_id": c.doc_id, "title": c.title, "url": c.url, "score": round(float(c.score), 3)}
                       for c in a.citations],
     }
 
