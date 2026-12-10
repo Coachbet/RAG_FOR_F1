@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",
-    "faiss-cpu>=1.8",
+    "faiss-cpu>=1.8,<1.16",  # 1.16 ships macOS wheels for macOS 15+ only
     "rank-bm25>=0.2.2",
     "sentence-transformers>=3.0",
     "transformers>=4.44",

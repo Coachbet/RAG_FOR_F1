@@ -10,7 +10,7 @@ SEASONS ?=                     # e.g. make fetch SEASONS=2025 (default: enabled 
 
 .DEFAULT_GOAL := help
 .PHONY: help install env data fetch prepare index ask eval-draft eval-merge sweep retrieval eval eval-baseline \
-        train train-curve figures app test lint format space space-push clean clean-all
+        train train-curve figures app api web deploy test lint format space space-push clean clean-all
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*##"; printf "\nPitWall AI targets:\n"} /^[a-zA-Z_-]+:.*##/ { printf "  \033[33m%-14s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -71,6 +71,17 @@ figures: ## Figures for the report -> reports/figures/
 
 app: ## Run the Gradio demo locally (http://127.0.0.1:7860)
 	$(RUN) app.py
+
+api: ## JSON API for the React front end (http://127.0.0.1:8000; also serves app/web/dist once built)
+	$(UV) run uvicorn --app-dir app api:api --reload --port 8000
+
+web: ## React front end, dev server (http://localhost:5173), run `make api` in another terminal
+	cd app/web && npm install && npm run dev
+
+GCP_REGION ?= europe-west1
+deploy: ## Deploy the website to Google Cloud Run (needs gcloud, a project and the groq-api-key secret)
+	gcloud run deploy pitwall-web --source . --region $(GCP_REGION) --allow-unauthenticated \
+		--memory 2Gi --cpu 1 --max-instances 5 --set-secrets GROQ_API_KEY=groq-api-key:latest
 
 test: ## Unit tests (offline, no model download, no API call)
 	$(UV) run pytest -q
