@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import re
 import sys
+import threading
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +24,28 @@ from pydantic import BaseModel  # noqa: E402
 from pitwall import container  # noqa: E402
 from pitwall.config import settings  # noqa: E402
 
-api = FastAPI(title="PitWall AI")
+_ready = threading.Event()
+
+
+def _warm_up() -> None:
+    """Load the embedding model, the FAISS index and BM25 once, at start-up, instead of at the first question."""
+    try:
+        container.retriever()
+        container.embedder().embed_query("warm up")
+    except Exception as e:  # e.g. no index yet: /api/ask will report it
+        print(f"[pitwall] warm-up failed: {type(e).__name__}: {e}", flush=True)
+    finally:
+        _ready.set()
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    # in a thread, so the server answers (and Cloud Run sees it start) while the model loads
+    threading.Thread(target=_warm_up, daemon=True).start()
+    yield
+
+
+api = FastAPI(title="PitWall AI", lifespan=lifespan)
 api.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -41,7 +64,7 @@ def clean(text: str) -> str:
 
 @api.get("/api/health")
 def health():
-    return {"ok": True, "llm": settings.llm_model, "embeddings": settings.embedding_model,
+    return {"ok": True, "ready": _ready.is_set(), "llm": settings.llm_model, "embeddings": settings.embedding_model,
             "retrieval": settings.retrieval_mode, "top_k": settings.top_k, "min_score": settings.min_score}
 
 

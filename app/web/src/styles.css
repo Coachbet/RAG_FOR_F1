@@ -101,6 +101,8 @@ button, textarea { font: inherit; }
 
 .empty { margin: auto 0; text-align: center; padding: 20px; }
 .empty-title { font-size: 22px; font-weight: 700; margin: 0 0 18px; }
+.empty-note { margin: -8px auto 18px; max-width: 520px; color: var(--mute); font-size: 14px; }
+.warmup { padding: 8px 22px; font-size: 13px; font-weight: 700; color: var(--amber); background: rgba(255, 184, 0, 0.08); border-bottom: 1px solid var(--line); }
 .examples { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .examples button {
   background: var(--carbon); color: var(--white); border: 1px solid var(--grey); border-left: 4px solid var(--red);
@@ -136,7 +138,8 @@ button, textarea { font: inherit; }
 .sources code { margin-left: 8px; color: var(--mute); font-size: 12px; }
 .sources .score { margin-left: 8px; color: var(--mute); font-size: 12px; }
 
-.typing { display: flex; gap: 6px; align-items: center; height: 46px; }
+.typing { display: flex; gap: 6px; align-items: center; min-height: 46px; flex-wrap: wrap; }
+.typing em { margin-left: 10px; font-size: 13px; color: var(--mute); }
 .typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: blink 1s infinite ease-in-out; }
 .typing span:nth-child(2) { animation-delay: 0.15s; }
 .typing span:nth-child(3) { animation-delay: 0.3s; }
