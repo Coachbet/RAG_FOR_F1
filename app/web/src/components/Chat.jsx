@@ -101,7 +101,36 @@ export default function Chat() {
   const [messages, setMessages] = useState(loadHistory);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const [slow, setSlow] = useState(false); // the current answer takes longer than usual
+  const [ready, setReady] = useState(null); // null = unknown, false = server still loading, true = ready
   const endRef = useRef(null);
+
+  // Ask the server whether the model is loaded; poll until it is.
+  useEffect(() => {
+    let timer;
+    let stop = false;
+    const check = () =>
+      fetch("/api/health")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((h) => {
+          if (stop) return;
+          const ok = Boolean(h && h.ready !== false);
+          setReady(h ? ok : null);
+          if (!ok) timer = setTimeout(check, 3000);
+        })
+        .catch(() => !stop && (timer = setTimeout(check, 5000)));
+    check();
+    return () => {
+      stop = true;
+      clearTimeout(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!busy) return setSlow(false);
+    const t = setTimeout(() => setSlow(true), 4000);
+    return () => clearTimeout(t);
+  }, [busy]);
 
   useEffect(() => {
     saveHistory(messages);
@@ -125,6 +154,7 @@ export default function Chat() {
     } catch {
       reply = { error: "Cannot reach the API. Start it with `make api`." };
     }
+    if (!reply.error) setReady(true); // an answer came back: the model is loaded
     setMessages((ms) => [...ms, { role: "bot", ...reply, session: SESSION, at: Date.now() }]);
     setBusy(false);
   }
@@ -153,10 +183,18 @@ export default function Chat() {
         )}
       </div>
 
+      {ready === false && messages.length > 0 && (
+        <div className="warmup">Warming up the engine: the first answer can take up to 30 seconds.</div>
+      )}
       <div className="chat-log">
         {messages.length === 0 && (
           <div className="empty">
             <p className="empty-title">Lights out. Ask anything about the regulations or a past incident.</p>
+            <p className="empty-note">
+              {ready === false
+                ? "Warming up the engine: the model is loading, the first answer can take up to 30 seconds."
+                : "The first answer after a quiet period can take up to 30 seconds while the server wakes up. The next ones take a second or two."}
+            </p>
             <div className="examples">
               {EXAMPLES.map((e) => (
                 <button key={e} onClick={() => send(e)}>{e}</button>
@@ -170,6 +208,7 @@ export default function Chat() {
             <div className="avatar" aria-hidden="true">PW</div>
             <div className="bubble typing">
               <span /><span /><span />
+              {slow && <em>Waking up the server, the first answer can take up to 30 seconds…</em>}
             </div>
           </div>
         )}
