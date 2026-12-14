@@ -19,9 +19,9 @@ decide, and stewarding is subjective.
 
 | Deliverable | Where |
 |---|---|
-| Public demo | Website on Google Cloud Run: `<URL to add>` (TODO). The same app in Gradio runs locally with `make app` (see "Why no Hugging Face Space" below) |
+| Public demo | Website on Google Cloud Run: [https://pitwall-web-843581081019.europe-west1.run.app/#/chat](https://pitwall-web-843581081019.europe-west1.run.app/#/chat). The same app in Gradio runs locally with `make app` (see "Why no Hugging Face Space" below) |
 | Code (this repo) + reproducible notebook | `notebooks/pitwall_reproduce.ipynb` |
-| Report (5 pages, PDF) | `reports/` (TODO: add the final PDF) |
+| Report (5 pages, PDF) | [`reports/PitWall_AI_report.pdf`](reports/PitWall_AI_report.pdf) |
 
 | Member | Role |
 |---|---|
